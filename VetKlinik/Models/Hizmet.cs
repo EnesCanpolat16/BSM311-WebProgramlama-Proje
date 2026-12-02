@@ -8,4 +8,6 @@ public class Hizmet
     public int SureDakika { get; set; }
     public decimal Ucret { get; set; }
     public string? Aciklama { get; set; }
+
+    public List<Veteriner> Veterinerler { get; set; } = new();
 }
