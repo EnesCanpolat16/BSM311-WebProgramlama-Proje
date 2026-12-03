@@ -12,4 +12,5 @@ public class Veteriner
 
     public List<Hizmet> Hizmetler { get; set; } = new();
     public List<Musaitlik> Musaitlikler { get; set; } = new();
+    public List<Randevu> Randevular { get; set; } = new();
 }
