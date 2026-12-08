@@ -1,0 +1,33 @@
+@model Hizmet
+
+<h1>@Model.Ad</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Süre</dt>
+    <dd class="col-sm-9">@Model.SureDakika dakika</dd>
+
+    <dt class="col-sm-3">Ücret</dt>
+    <dd class="col-sm-9">@Model.Ucret.ToString("N2") TL</dd>
+
+    <dt class="col-sm-3">Açıklama</dt>
+    <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Aciklama) ? "-" : Model.Aciklama)</dd>
+
+    <dt class="col-sm-3">Veterinerler</dt>
+    <dd class="col-sm-9">
+        @if (Model.Veterinerler.Count == 0)
+        {
+            <span>Bu hizmeti veren veteriner henüz atanmamış.</span>
+        }
+        else
+        {
+            <ul class="mb-0">
+                @foreach (var v in Model.Veterinerler)
+                {
+                    <li>@v.AdSoyad</li>
+                }
+            </ul>
+        }
+    </dd>
+</dl>
+
+<a asp-action="Index">Listeye dön</a>
