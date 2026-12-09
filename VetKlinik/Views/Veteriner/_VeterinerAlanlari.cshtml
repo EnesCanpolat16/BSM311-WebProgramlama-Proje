@@ -1,0 +1,14 @@
+@* Ekle ve Düzenle formlarının ortak alanları (ad soyad, uzmanlık) *@
+@model VetKlinik.ViewModels.VeterinerVM
+
+<div class="mb-3">
+    <label asp-for="AdSoyad" class="form-label"></label>
+    <input asp-for="AdSoyad" class="form-control" />
+    <span asp-validation-for="AdSoyad" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Uzmanlik" class="form-label"></label>
+    <input asp-for="Uzmanlik" class="form-control" />
+    <span asp-validation-for="Uzmanlik" class="text-danger"></span>
+</div>

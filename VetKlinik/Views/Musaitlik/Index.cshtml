@@ -1,0 +1,45 @@
+@model Veteriner
+
+<h1>@Model.AdSoyad - çalışma saatleri</h1>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+
+<p>
+    <a class="btn btn-primary" asp-action="Ekle" asp-route-veterinerId="@Model.Id">Saat aralığı ekle</a>
+    <a class="btn btn-link" asp-controller="Veteriner" asp-action="Index">Veteriner listesine dön</a>
+</p>
+
+@if (Model.Musaitlikler.Count == 0)
+{
+    <p>Henüz çalışma saati girilmemiş.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Gün</th>
+                <th>Saatler</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var m in Model.Musaitlikler.OrderBy(m => Gosterim.GunSirasi(m.Gun)).ThenBy(m => m.BaslangicSaati))
+            {
+                <tr>
+                    <td>@Gosterim.GunAdi(m.Gun)</td>
+                    <td>@Gosterim.Saat(m.BaslangicSaati) - @Gosterim.Saat(m.BitisSaati)</td>
+                    <td>
+                        <form asp-action="Sil" asp-route-id="@m.Id" method="post" class="d-inline"
+                              onsubmit="return confirm('Bu saat aralığı silinsin mi?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

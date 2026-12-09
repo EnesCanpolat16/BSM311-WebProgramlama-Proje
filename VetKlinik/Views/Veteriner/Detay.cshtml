@@ -1,0 +1,48 @@
+@model Veteriner
+
+<h1>@Model.AdSoyad</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Uzmanlık</dt>
+    <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Uzmanlik) ? "-" : Model.Uzmanlik)</dd>
+
+    <dt class="col-sm-3">Verdiği hizmetler</dt>
+    <dd class="col-sm-9">
+        @if (Model.Hizmetler.Count == 0)
+        {
+            <span>Henüz hizmet atanmamış.</span>
+        }
+        else
+        {
+            <ul class="mb-0">
+                @foreach (var h in Model.Hizmetler)
+                {
+                    <li>@h.Ad</li>
+                }
+            </ul>
+        }
+    </dd>
+
+    <dt class="col-sm-3">Çalışma saatleri</dt>
+    <dd class="col-sm-9">
+        @if (Model.Musaitlikler.Count == 0)
+        {
+            <span>Henüz çalışma saati girilmemiş.</span>
+        }
+        else
+        {
+            <ul class="mb-0">
+                @foreach (var m in Model.Musaitlikler.OrderBy(m => Gosterim.GunSirasi(m.Gun)).ThenBy(m => m.BaslangicSaati))
+                {
+                    <li>@Gosterim.GunAdi(m.Gun): @Gosterim.Saat(m.BaslangicSaati) - @Gosterim.Saat(m.BitisSaati)</li>
+                }
+            </ul>
+        }
+        @if (User.IsInRole("Admin"))
+        {
+            <a class="btn btn-sm btn-outline-secondary mt-2" asp-controller="Musaitlik" asp-action="Index" asp-route-veterinerId="@Model.Id">Saatleri düzenle</a>
+        }
+    </dd>
+</dl>
+
+<a asp-action="Index">Listeye dön</a>

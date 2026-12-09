@@ -1,0 +1,39 @@
+@model VetKlinik.ViewModels.MusaitlikVM
+
+@{
+    var gunler = (List<SelectListItem>)ViewData["Gunler"]!;
+}
+
+<h1>Saat aralığı ekle</h1>
+<p class="text-muted">Veteriner: @ViewData["VeterinerAd"]</p>
+
+<form asp-action="Ekle" asp-route-veterinerId="@ViewData["VeterinerId"]" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Gun" class="form-label"></label>
+        <select asp-for="Gun" asp-items="gunler" class="form-select">
+            <option value="">Seçiniz</option>
+        </select>
+        <span asp-validation-for="Gun" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Baslangic" class="form-label"></label>
+        <input asp-for="Baslangic" type="time" class="form-control" />
+        <span asp-validation-for="Baslangic" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Bitis" class="form-label"></label>
+        <input asp-for="Bitis" type="time" class="form-control" />
+        <span asp-validation-for="Bitis" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+    <a asp-action="Index" asp-route-veterinerId="@ViewData["VeterinerId"]" class="btn btn-link">Vazgeç</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
