@@ -22,4 +22,23 @@ public static class Gosterim
     {
         return saat.ToString("hh\\:mm");
     }
+
+    // Doğum tarihinden "2 yaş 3 ay" gibi yazı üretir
+    public static string Yas(DateTime dogum)
+    {
+        var bugun = DateTime.Today;
+        int yil = bugun.Year - dogum.Year;
+        int ay = bugun.Month - dogum.Month;
+        if (bugun.Day < dogum.Day)
+            ay--;
+        if (ay < 0)
+        {
+            yil--;
+            ay += 12;
+        }
+
+        if (yil <= 0)
+            return ay + " aylık";
+        return ay == 0 ? yil + " yaş" : yil + " yaş " + ay + " ay";
+    }
 }

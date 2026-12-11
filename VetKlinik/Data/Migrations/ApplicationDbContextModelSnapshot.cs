@@ -267,15 +267,6 @@ namespace VetKlinik.Data.Migrations
                     b.Property<DateTime>("DogumTarihi")
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("FotoYolu")
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("Irk")
-                        .HasColumnType("TEXT");
-
-                    b.Property<decimal>("Kilo")
-                        .HasColumnType("TEXT");
-
                     b.Property<string>("SahipId")
                         .IsRequired()
                         .HasColumnType("TEXT");

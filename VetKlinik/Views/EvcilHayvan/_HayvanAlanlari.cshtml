@@ -1,0 +1,24 @@
+@* Ekle ve Düzenle formlarının ortak alanları *@
+@model VetKlinik.ViewModels.EvcilHayvanVM
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<div class="mb-3">
+    <label asp-for="Ad" class="form-label"></label>
+    <input asp-for="Ad" class="form-control" />
+    <span asp-validation-for="Ad" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Tur" class="form-label"></label>
+    <select asp-for="Tur" asp-items="@(new SelectList(VetKlinik.ViewModels.EvcilHayvanVM.Turler))" class="form-select">
+        <option value="">Seçiniz</option>
+    </select>
+    <span asp-validation-for="Tur" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="DogumTarihi" class="form-label"></label>
+    <input asp-for="DogumTarihi" class="form-control" />
+    <span asp-validation-for="DogumTarihi" class="text-danger"></span>
+</div>

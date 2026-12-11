@@ -1,0 +1,56 @@
+@model EvcilHayvan
+
+@{
+    var degistirebilir = (bool)ViewData["Degistirebilir"]!;
+}
+
+<h1>@Model.Ad</h1>
+
+<div class="row">
+    <div class="col-md-8">
+        <dl class="row">
+            <dt class="col-sm-4">Türü</dt>
+            <dd class="col-sm-8">@Model.Tur</dd>
+
+            <dt class="col-sm-4">Doğum tarihi</dt>
+            <dd class="col-sm-8">@Model.DogumTarihi.ToString("dd.MM.yyyy") (@Gosterim.Yas(Model.DogumTarihi))</dd>
+        </dl>
+    </div>
+</div>
+
+<h4 class="mt-3">Aşı kayıtları</h4>
+@if (Model.Asilar.Count == 0)
+{
+    <p>Henüz aşı kaydı yok.</p>
+}
+else
+{
+    <table class="table table-sm">
+        <thead>
+            <tr>
+                <th>Aşı</th>
+                <th>Yapıldığı tarih</th>
+                <th>Sonraki doz</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var a in Model.Asilar.OrderByDescending(a => a.YapilmaTarihi))
+            {
+                <tr>
+                    <td>@a.AsiAdi</td>
+                    <td>@a.YapilmaTarihi.ToString("dd.MM.yyyy")</td>
+                    <td>@(a.SonrakiDozTarihi == null ? "-" : a.SonrakiDozTarihi.Value.ToString("dd.MM.yyyy"))</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<p class="mt-3">
+    @if (degistirebilir)
+    {
+        <a class="btn btn-outline-primary" asp-action="Duzenle" asp-route-id="@Model.Id">Düzenle</a>
+        <a class="btn btn-outline-danger" asp-action="Sil" asp-route-id="@Model.Id">Sil</a>
+    }
+    <a class="btn btn-link" asp-action="Index">Listeye dön</a>
+</p>
