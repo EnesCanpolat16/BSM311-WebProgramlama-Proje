@@ -1,0 +1,15 @@
+@model VetKlinik.ViewModels.AsiVM
+
+<h1>Aşı ekle</h1>
+<p><strong>@ViewData["HayvanAdi"]</strong> için aşı kaydı</p>
+
+<form asp-action="Ekle" asp-route-hayvanId="@ViewData["HayvanId"]" method="post">
+    <partial name="_AsiAlanlari" model="Model" />
+
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+    <a asp-controller="EvcilHayvan" asp-action="Detay" asp-route-id="@ViewData["HayvanId"]" class="btn btn-link">Vazgeç</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

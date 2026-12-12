@@ -1,0 +1,12 @@
+@model AsiKaydi
+
+<h1>Aşı sil</h1>
+
+<p>
+    <strong>@Model.EvcilHayvan!.Ad</strong> adlı hayvanın <strong>@Model.AsiAdi</strong> aşı kaydını silmek istediğinizden emin misiniz?
+</p>
+
+<form asp-action="SilOnay" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Evet, sil</button>
+    <a asp-controller="EvcilHayvan" asp-action="Detay" asp-route-id="@Model.EvcilHayvanId" class="btn btn-link">Vazgeç</a>
+</form>

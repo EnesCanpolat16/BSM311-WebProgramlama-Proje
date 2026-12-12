@@ -2,9 +2,15 @@
 
 @{
     var degistirebilir = (bool)ViewData["Degistirebilir"]!;
+    var asiYonetir = User.IsInRole("Admin") || User.IsInRole("Veteriner");
 }
 
 <h1>@Model.Ad</h1>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
 
 <div class="row">
     <div class="col-md-8">
@@ -19,6 +25,10 @@
 </div>
 
 <h4 class="mt-3">Aşı kayıtları</h4>
+@if (asiYonetir)
+{
+    <p><a class="btn btn-sm btn-primary" asp-controller="Asi" asp-action="Ekle" asp-route-hayvanId="@Model.Id">Aşı ekle</a></p>
+}
 @if (Model.Asilar.Count == 0)
 {
     <p>Henüz aşı kaydı yok.</p>
@@ -31,6 +41,10 @@ else
                 <th>Aşı</th>
                 <th>Yapıldığı tarih</th>
                 <th>Sonraki doz</th>
+                @if (asiYonetir)
+                {
+                    <th></th>
+                }
             </tr>
         </thead>
         <tbody>
@@ -40,6 +54,13 @@ else
                     <td>@a.AsiAdi</td>
                     <td>@a.YapilmaTarihi.ToString("dd.MM.yyyy")</td>
                     <td>@(a.SonrakiDozTarihi == null ? "-" : a.SonrakiDozTarihi.Value.ToString("dd.MM.yyyy"))</td>
+                    @if (asiYonetir)
+                    {
+                        <td>
+                            <a class="btn btn-sm btn-outline-primary" asp-controller="Asi" asp-action="Duzenle" asp-route-id="@a.Id">Düzenle</a>
+                            <a class="btn btn-sm btn-outline-danger" asp-controller="Asi" asp-action="Sil" asp-route-id="@a.Id">Sil</a>
+                        </td>
+                    }
                 </tr>
             }
         </tbody>
