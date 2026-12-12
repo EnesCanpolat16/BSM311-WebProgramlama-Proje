@@ -1,0 +1,57 @@
+@model VetKlinik.ViewModels.RandevuVM
+
+@{
+    var hayvanlar = (List<SelectListItem>)ViewData["Hayvanlar"]!;
+    var hizmetler = (List<SelectListItem>)ViewData["Hizmetler"]!;
+    var veterinerler = (List<SelectListItem>)ViewData["Veterinerler"]!;
+}
+
+<h1>Randevu al</h1>
+
+@if (hayvanlar.Count == 0)
+{
+    <p>Randevu alabilmek için önce <a asp-controller="EvcilHayvan" asp-action="Ekle">hayvanınızı ekleyin</a>.</p>
+}
+else
+{
+    <form asp-action="Al" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="EvcilHayvanId" class="form-label"></label>
+            <select asp-for="EvcilHayvanId" asp-items="hayvanlar" class="form-select">
+                <option value="">Seçiniz</option>
+            </select>
+            <span asp-validation-for="EvcilHayvanId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="HizmetId" class="form-label"></label>
+            <select asp-for="HizmetId" asp-items="hizmetler" class="form-select">
+                <option value="">Seçiniz</option>
+            </select>
+            <span asp-validation-for="HizmetId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="VeterinerId" class="form-label"></label>
+            <select asp-for="VeterinerId" asp-items="veterinerler" class="form-select">
+                <option value="">Seçiniz</option>
+            </select>
+            <span asp-validation-for="VeterinerId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Zaman" class="form-label"></label>
+            <input asp-for="Zaman" type="datetime-local" class="form-control" />
+            <span asp-validation-for="Zaman" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Randevu al</button>
+        <a asp-action="Index" class="btn btn-link">Vazgeç</a>
+    </form>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

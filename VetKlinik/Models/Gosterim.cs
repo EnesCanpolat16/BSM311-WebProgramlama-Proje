@@ -41,4 +41,27 @@ public static class Gosterim
             return ay + " aylık";
         return ay == 0 ? yil + " yaş" : yil + " yaş " + ay + " ay";
     }
+
+    public static string DurumAdi(RandevuDurumu durum)
+    {
+        switch (durum)
+        {
+            case RandevuDurumu.Bekliyor: return "Onay bekliyor";
+            case RandevuDurumu.Onaylandi: return "Onaylandı";
+            case RandevuDurumu.Reddedildi: return "Reddedildi";
+            default: return "Tamamlandı";
+        }
+    }
+
+    // Bootstrap rozet rengi
+    public static string DurumRengi(RandevuDurumu durum)
+    {
+        switch (durum)
+        {
+            case RandevuDurumu.Bekliyor: return "bg-warning text-dark";
+            case RandevuDurumu.Onaylandi: return "bg-success";
+            case RandevuDurumu.Reddedildi: return "bg-danger";
+            default: return "bg-secondary";
+        }
+    }
 }
