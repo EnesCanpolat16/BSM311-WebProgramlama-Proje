@@ -100,6 +100,57 @@ public class RandevuController : Controller
         return View(girdi);
     }
 
+    // POST /Randevu/Onayla/5
+    [HttpPost]
+    [Authorize(Roles = "Admin,Veteriner")]
+    [ValidateAntiForgeryToken]
+    public IActionResult Onayla(int id)
+    {
+        var randevu = YetkiliRandevuBul(id);
+        if (randevu == null)
+            return NotFound();
+
+        var hata = _servis.Onayla(randevu);
+        if (hata != null)
+            TempData["Hata"] = hata;
+        else
+            TempData["Mesaj"] = "Randevu onaylandı.";
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    // POST /Randevu/Reddet/5
+    [HttpPost]
+    [Authorize(Roles = "Admin,Veteriner")]
+    [ValidateAntiForgeryToken]
+    public IActionResult Reddet(int id)
+    {
+        var randevu = YetkiliRandevuBul(id);
+        if (randevu == null)
+            return NotFound();
+
+        var hata = _servis.Reddet(randevu);
+        if (hata != null)
+            TempData["Hata"] = hata;
+        else
+            TempData["Mesaj"] = "Randevu reddedildi.";
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    // Admin her randevuyu, veteriner sadece kendisine alınanı işleyebilir
+    private Randevu? YetkiliRandevuBul(int id)
+    {
+        if (User.IsInRole("Admin"))
+            return _servis.Bul(id);
+
+        var veteriner = _db.Veterinerler.FirstOrDefault(v => v.KullaniciId == KullaniciId);
+        if (veteriner == null)
+            return null;
+
+        return _servis.Bul(id, veteriner.Id);
+    }
+
     // Form açılırken listeleri doldurur
     private void FormuHazirla()
     {

@@ -101,4 +101,34 @@ public class RandevuServisi
 
         return (randevu, null);
     }
+
+    // Id ile randevu bulur. veterinerId verilirse sadece o veterinerin randevusu bulunur.
+    public Randevu? Bul(int id, int? veterinerId = null)
+    {
+        var sorgu = _db.Randevular.Where(r => r.Id == id);
+        if (veterinerId != null)
+            sorgu = sorgu.Where(r => r.VeterinerId == veterinerId);
+        return sorgu.FirstOrDefault();
+    }
+
+    // Sadece onay bekleyen randevu onaylanabilir. Başarılıysa null, değilse hata mesajı döner.
+    public string? Onayla(Randevu randevu)
+    {
+        if (randevu.Durum != RandevuDurumu.Bekliyor)
+            return "Sadece onay bekleyen randevular onaylanabilir.";
+
+        randevu.Durum = RandevuDurumu.Onaylandi;
+        _db.SaveChanges();
+        return null;
+    }
+
+    public string? Reddet(Randevu randevu)
+    {
+        if (randevu.Durum != RandevuDurumu.Bekliyor)
+            return "Sadece onay bekleyen randevular reddedilebilir.";
+
+        randevu.Durum = RandevuDurumu.Reddedildi;
+        _db.SaveChanges();
+        return null;
+    }
 }
