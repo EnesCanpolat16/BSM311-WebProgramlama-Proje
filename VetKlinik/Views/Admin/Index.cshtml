@@ -1,0 +1,42 @@
+@model VetKlinik.ViewModels.AdminOzetVM
+
+<h1>Admin paneli</h1>
+
+<div class="row g-3 mt-2">
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h2>@Model.HizmetSayisi</h2>
+                <p>Hizmet</p>
+                <a asp-controller="Hizmet" asp-action="Index" class="btn btn-outline-primary btn-sm">Yönet</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h2>@Model.VeterinerSayisi</h2>
+                <p>Veteriner</p>
+                <a asp-controller="Veteriner" asp-action="Index" class="btn btn-outline-primary btn-sm">Yönet</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h2>@Model.HayvanSayisi</h2>
+                <p>Evcil hayvan</p>
+                <a asp-controller="EvcilHayvan" asp-action="Index" class="btn btn-outline-primary btn-sm">Yönet</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h2>@Model.BekleyenRandevuSayisi</h2>
+                <p>Onay bekleyen randevu</p>
+                <a asp-controller="Randevu" asp-action="Index" class="btn btn-outline-primary btn-sm">Randevulara git</a>
+            </div>
+        </div>
+    </div>
+</div>
