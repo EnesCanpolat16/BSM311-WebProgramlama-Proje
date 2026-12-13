@@ -102,12 +102,20 @@ public class RandevuServisi
         return (randevu, null);
     }
 
-    // Id ile randevu bulur. veterinerId verilirse sadece o veterinerin randevusu bulunur.
-    public Randevu? Bul(int id, int? veterinerId = null)
+    // Id ile randevu bulur. veterinerId veya sahipId verilirse sadece o kişinin randevusu bulunur.
+    public Randevu? Bul(int id, int? veterinerId = null, string? sahipId = null)
     {
-        var sorgu = _db.Randevular.Where(r => r.Id == id);
+        var sorgu = _db.Randevular
+            .Include(r => r.EvcilHayvan)
+            .Include(r => r.Hizmet)
+            .Include(r => r.Veteriner)
+            .Where(r => r.Id == id);
+
         if (veterinerId != null)
             sorgu = sorgu.Where(r => r.VeterinerId == veterinerId);
+        if (sahipId != null)
+            sorgu = sorgu.Where(r => r.EvcilHayvan!.SahipId == sahipId);
+
         return sorgu.FirstOrDefault();
     }
 
@@ -128,6 +136,28 @@ public class RandevuServisi
             return "Sadece onay bekleyen randevular reddedilebilir.";
 
         randevu.Durum = RandevuDurumu.Reddedildi;
+        _db.SaveChanges();
+        return null;
+    }
+
+    // Sadece onaylanmış randevu tamamlanabilir
+    public string? Tamamla(Randevu randevu)
+    {
+        if (randevu.Durum != RandevuDurumu.Onaylandi)
+            return "Sadece onaylanmış randevular tamamlanabilir.";
+
+        randevu.Durum = RandevuDurumu.Tamamlandi;
+        _db.SaveChanges();
+        return null;
+    }
+
+    // Muayene notu sadece tamamlanan randevuya yazılır
+    public string? NotKaydet(Randevu randevu, string not)
+    {
+        if (randevu.Durum != RandevuDurumu.Tamamlandi)
+            return "Muayene notu sadece tamamlanan randevulara yazılabilir.";
+
+        randevu.MuayeneNotu = not;
         _db.SaveChanges();
         return null;
     }

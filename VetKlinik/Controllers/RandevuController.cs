@@ -100,6 +100,82 @@ public class RandevuController : Controller
         return View(girdi);
     }
 
+    // GET /Randevu/Detay/5
+    public IActionResult Detay(int id)
+    {
+        var randevu = YetkiliRandevuBul(id);
+        if (randevu == null)
+            return NotFound();
+
+        ViewData["Title"] = "Randevu detayı";
+        return View(randevu);
+    }
+
+    // POST /Randevu/Tamamla/5
+    [HttpPost]
+    [Authorize(Roles = "Admin,Veteriner")]
+    [ValidateAntiForgeryToken]
+    public IActionResult Tamamla(int id)
+    {
+        var randevu = YetkiliRandevuBul(id);
+        if (randevu == null)
+            return NotFound();
+
+        var hata = _servis.Tamamla(randevu);
+        if (hata != null)
+            TempData["Hata"] = hata;
+        else
+            TempData["Mesaj"] = "Randevu tamamlandı, muayene notu yazabilirsiniz.";
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    // GET /Randevu/MuayeneNotu/5
+    [HttpGet]
+    [Authorize(Roles = "Veteriner")]
+    public IActionResult MuayeneNotu(int id)
+    {
+        var randevu = YetkiliRandevuBul(id);
+        if (randevu == null)
+            return NotFound();
+
+        if (randevu.Durum != RandevuDurumu.Tamamlandi)
+        {
+            TempData["Hata"] = "Muayene notu sadece tamamlanan randevulara yazılabilir.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        ViewData["Title"] = "Muayene notu";
+        ViewData["Randevu"] = randevu;
+        return View(new MuayeneNotuVM { Metin = randevu.MuayeneNotu ?? "" });
+    }
+
+    // POST /Randevu/MuayeneNotu/5
+    [HttpPost]
+    [Authorize(Roles = "Veteriner")]
+    [ValidateAntiForgeryToken]
+    public IActionResult MuayeneNotu(int id, MuayeneNotuVM girdi)
+    {
+        var randevu = YetkiliRandevuBul(id);
+        if (randevu == null)
+            return NotFound();
+
+        if (ModelState.IsValid)
+        {
+            var hata = _servis.NotKaydet(randevu, girdi.Metin);
+            if (hata == null)
+            {
+                TempData["Mesaj"] = "Muayene notu kaydedildi.";
+                return RedirectToAction(nameof(Detay), new { id });
+            }
+            ModelState.AddModelError("", hata);
+        }
+
+        ViewData["Title"] = "Muayene notu";
+        ViewData["Randevu"] = randevu;
+        return View(girdi);
+    }
+
     // POST /Randevu/Onayla/5
     [HttpPost]
     [Authorize(Roles = "Admin,Veteriner")]
@@ -138,17 +214,23 @@ public class RandevuController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // Admin her randevuyu, veteriner sadece kendisine alınanı işleyebilir
+    // Admin her randevuyu, veteriner kendisine alınanı, üye kendi hayvanının randevusunu görebilir.
+    // Yetkisi yoksa null döner, çağıran 404 verir.
     private Randevu? YetkiliRandevuBul(int id)
     {
         if (User.IsInRole("Admin"))
             return _servis.Bul(id);
 
-        var veteriner = _db.Veterinerler.FirstOrDefault(v => v.KullaniciId == KullaniciId);
-        if (veteriner == null)
-            return null;
+        if (User.IsInRole("Veteriner"))
+        {
+            var veteriner = _db.Veterinerler.FirstOrDefault(v => v.KullaniciId == KullaniciId);
+            if (veteriner == null)
+                return null;
 
-        return _servis.Bul(id, veteriner.Id);
+            return _servis.Bul(id, veterinerId: veteriner.Id);
+        }
+
+        return _servis.Bul(id, sahipId: KullaniciId);
     }
 
     // Form açılırken listeleri doldurur

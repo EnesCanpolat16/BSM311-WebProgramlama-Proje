@@ -1,0 +1,28 @@
+@model VetKlinik.ViewModels.MuayeneNotuVM
+
+@{
+    var randevu = (Randevu)ViewData["Randevu"]!;
+}
+
+<h1>Muayene notu</h1>
+<p>
+    <strong>@randevu.EvcilHayvan!.Ad</strong> - @randevu.Hizmet!.Ad -
+    @randevu.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")
+</p>
+
+<form asp-action="MuayeneNotu" asp-route-id="@randevu.Id" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Metin" class="form-label"></label>
+        <textarea asp-for="Metin" class="form-control" rows="6"></textarea>
+        <span asp-validation-for="Metin" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+    <a asp-action="Index" class="btn btn-link">Vazgeç</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

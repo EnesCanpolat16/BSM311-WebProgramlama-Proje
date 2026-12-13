@@ -1,0 +1,49 @@
+@model Randevu
+
+<h1>Randevu detayı</h1>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+
+<dl class="row">
+    <dt class="col-sm-3">Hayvan</dt>
+    <dd class="col-sm-9">@Model.EvcilHayvan!.Ad (@Model.EvcilHayvan.Tur)</dd>
+
+    <dt class="col-sm-3">Hizmet</dt>
+    <dd class="col-sm-9">@Model.Hizmet!.Ad</dd>
+
+    <dt class="col-sm-3">Veteriner</dt>
+    <dd class="col-sm-9">@Model.Veteriner!.AdSoyad</dd>
+
+    <dt class="col-sm-3">Tarih ve saat</dt>
+    <dd class="col-sm-9">@Model.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")</dd>
+
+    <dt class="col-sm-3">Süre</dt>
+    <dd class="col-sm-9">@Model.SureDakika dk</dd>
+
+    <dt class="col-sm-3">Ücret</dt>
+    <dd class="col-sm-9">@Model.Ucret.ToString("N2") TL</dd>
+
+    <dt class="col-sm-3">Durum</dt>
+    <dd class="col-sm-9"><span class="badge @Gosterim.DurumRengi(Model.Durum)">@Gosterim.DurumAdi(Model.Durum)</span></dd>
+
+    <dt class="col-sm-3">Muayene notu</dt>
+    <dd class="col-sm-9">
+        @if (string.IsNullOrEmpty(Model.MuayeneNotu))
+        {
+            <span class="text-muted">Henüz not girilmedi.</span>
+        }
+        else
+        {
+            @Model.MuayeneNotu
+        }
+    </dd>
+</dl>
+
+@if (User.IsInRole("Veteriner") && Model.Durum == RandevuDurumu.Tamamlandi)
+{
+    <a asp-action="MuayeneNotu" asp-route-id="@Model.Id" class="btn btn-primary">Muayene notu yaz</a>
+}
+<a asp-action="Index" class="btn btn-link">Geri</a>
