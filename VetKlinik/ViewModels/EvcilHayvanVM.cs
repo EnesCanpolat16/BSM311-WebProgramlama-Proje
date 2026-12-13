@@ -20,6 +20,16 @@ public class EvcilHayvanVM
     public string Tur { get; set; } = "";
 
     [Required(ErrorMessage = "{0} boş bırakılamaz.")]
+    [StringLength(50, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
+    [Display(Name = "Irkı")]
+    public string Irk { get; set; } = "";
+
+    [Required(ErrorMessage = "{0} boş bırakılamaz.")]
+    [Range(0.1, 200.0, ErrorMessage = "{0} {1} ile {2} arasında olmalıdır.")]
+    [Display(Name = "Kilosu (kg)")]
+    public decimal? Kilo { get; set; }
+
+    [Required(ErrorMessage = "{0} boş bırakılamaz.")]
     [DataType(DataType.Date)]
     [Display(Name = "Doğum tarihi")]
     public DateTime? DogumTarihi { get; set; }

@@ -18,6 +18,12 @@
             <dt class="col-sm-4">Türü</dt>
             <dd class="col-sm-8">@Model.Tur</dd>
 
+            <dt class="col-sm-4">Irkı</dt>
+            <dd class="col-sm-8">@(string.IsNullOrEmpty(Model.Irk) ? "-" : Model.Irk)</dd>
+
+            <dt class="col-sm-4">Kilosu</dt>
+            <dd class="col-sm-8">@(Model.Kilo == 0 ? "-" : Model.Kilo.ToString("0.##") + " kg")</dd>
+
             <dt class="col-sm-4">Doğum tarihi</dt>
             <dd class="col-sm-8">@Model.DogumTarihi.ToString("dd.MM.yyyy") (@Gosterim.Yas(Model.DogumTarihi))</dd>
         </dl>

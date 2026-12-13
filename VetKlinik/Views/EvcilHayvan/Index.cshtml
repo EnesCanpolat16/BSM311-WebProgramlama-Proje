@@ -34,6 +34,7 @@ else
             <tr>
                 <th>Adı</th>
                 <th>Türü</th>
+                <th>Irkı</th>
                 <th>Yaşı</th>
                 @if (sahipGoster)
                 {
@@ -48,6 +49,7 @@ else
                 <tr>
                     <td>@h.Ad</td>
                     <td>@h.Tur</td>
+                    <td>@(string.IsNullOrEmpty(h.Irk) ? "-" : h.Irk)</td>
                     <td>@Gosterim.Yas(h.DogumTarihi)</td>
                     @if (sahipGoster)
                     {

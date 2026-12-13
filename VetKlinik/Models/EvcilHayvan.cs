@@ -6,6 +6,8 @@ public class EvcilHayvan
     public int Id { get; set; }
     public string Ad { get; set; } = "";
     public string Tur { get; set; } = "";   // kedi, köpek vb.
+    public string Irk { get; set; } = "";
+    public decimal Kilo { get; set; }       // kg
     public DateTime DogumTarihi { get; set; }
 
     // Hayvanın sahibi (giriş yapan üyenin id'si)

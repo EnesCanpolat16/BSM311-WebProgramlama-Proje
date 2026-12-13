@@ -100,6 +100,8 @@ public class EvcilHayvanController : Controller
         {
             Ad = girdi.Ad.Trim(),
             Tur = girdi.Tur.Trim(),
+            Irk = girdi.Irk.Trim(),
+            Kilo = girdi.Kilo ?? 0,
             DogumTarihi = girdi.DogumTarihi ?? DateTime.Today,
             SahipId = KullaniciId ?? ""   // sahip her zaman giriş yapan üye
         };
@@ -125,6 +127,8 @@ public class EvcilHayvanController : Controller
         {
             Ad = hayvan.Ad,
             Tur = hayvan.Tur,
+            Irk = hayvan.Irk,
+            Kilo = hayvan.Kilo,
             DogumTarihi = hayvan.DogumTarihi
         };
         return View(vm);
@@ -149,6 +153,8 @@ public class EvcilHayvanController : Controller
 
         hayvan.Ad = girdi.Ad.Trim();
         hayvan.Tur = girdi.Tur.Trim();
+        hayvan.Irk = girdi.Irk.Trim();
+        hayvan.Kilo = girdi.Kilo ?? hayvan.Kilo;
         hayvan.DogumTarihi = girdi.DogumTarihi ?? hayvan.DogumTarihi;
         _db.SaveChanges();
 
