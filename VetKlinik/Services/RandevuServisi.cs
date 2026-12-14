@@ -161,4 +161,73 @@ public class RandevuServisi
         _db.SaveChanges();
         return null;
     }
+
+    // Bir veterinerin o gün verdiği boş randevu saatleri.
+    // Müsaitlik aralığını hizmet süresi kadar dilimlere böler, her dilimi UygunMu ile kontrol eder.
+    public List<DateTime> UygunSaatler(int veterinerId, int hizmetId, DateTime gun)
+    {
+        var sonuc = new List<DateTime>();
+
+        var hizmet = _db.Hizmetler.Find(hizmetId);
+        if (hizmet == null)
+            return sonuc;
+
+        var musaitlikler = _db.Musaitlikler
+            .Where(m => m.VeterinerId == veterinerId && m.Gun == gun.DayOfWeek)
+            .ToList();
+
+        foreach (var m in musaitlikler)
+        {
+            var saat = m.BaslangicSaati;
+            while (saat + TimeSpan.FromMinutes(hizmet.SureDakika) <= m.BitisSaati)
+            {
+                var baslangic = gun.Date + saat;
+                if (UygunMu(veterinerId, hizmetId, baslangic) == null)
+                    sonuc.Add(baslangic);
+                saat += TimeSpan.FromMinutes(hizmet.SureDakika);
+            }
+        }
+
+        return sonuc;
+    }
+
+    // Seçilen hizmeti veren ve o gün en az bir boş saati olan veterinerler
+    public List<(Veteriner veteriner, List<DateTime> saatler)> UygunVeterinerler(int hizmetId, DateTime gun)
+    {
+        var sonuc = new List<(Veteriner, List<DateTime>)>();
+
+        var veterinerler = _db.Veterinerler
+            .Include(v => v.Hizmetler)
+            .Where(v => v.Hizmetler.Any(h => h.Id == hizmetId))
+            .ToList();
+
+        foreach (var v in veterinerler)
+        {
+            var saatler = UygunSaatler(v.Id, hizmetId, gun);
+            if (saatler.Count > 0)
+                sonuc.Add((v, saatler));
+        }
+
+        return sonuc;
+    }
+
+    // Hizmet türüne göre randevu sayısı (reddedilenler hariç) ve ciro (sadece tamamlananlar)
+    public List<(string hizmetAdi, int randevuSayisi, decimal ciro)> HizmetOzeti()
+    {
+        // SQLite decimal toplayamadığı için veriyi çekip bellekte grupluyoruz
+        var randevular = _db.Randevular
+            .Include(r => r.Hizmet)
+            .Where(r => r.Durum != RandevuDurumu.Reddedildi)
+            .ToList();
+
+        return randevular
+            .GroupBy(r => r.Hizmet!.Ad)
+            .Select(g => (
+                hizmetAdi: g.Key,
+                randevuSayisi: g.Count(),
+                ciro: g.Where(r => r.Durum == RandevuDurumu.Tamamlandi).Sum(r => r.Ucret)
+            ))
+            .OrderByDescending(x => x.randevuSayisi)
+            .ToList();
+    }
 }
