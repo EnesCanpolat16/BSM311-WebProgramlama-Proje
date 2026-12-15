@@ -180,3 +180,33 @@ MCP Inspector ile test edildi (`npx @modelcontextprotocol/inspector`). Transport
 **Aynı saat için tekrar çağrı (çakışma nedeni açıklanıyor):**
 
 ![Çakışma](ekran-goruntuleri/13-mcp-cakisma.png)
+
+## 7. Web Sitesi Ekran Görüntüleri
+
+**Ana sayfa:**
+
+![Ana sayfa](ekran-goruntuleri/01-ana-sayfa.png)
+
+**Hizmetler (giriş yapmadan herkes görebilir):**
+
+![Hizmetler](ekran-goruntuleri/02-hizmetler.png)
+
+**Üyenin evcil hayvanları (sadece kendi hayvanlarını görür):**
+
+![Evcil hayvanlar](ekran-goruntuleri/03-evcil-hayvanlar.png)
+
+**Hayvan ekleme formu:**
+
+![Hayvan ekle](ekran-goruntuleri/04-hayvan-ekle.png)
+
+**Randevu alma formu:**
+
+![Randevu al](ekran-goruntuleri/05-randevu-al.png)
+
+**Veterinerin randevu listesi (onayla, reddet, muayene notu):**
+
+![Veteriner randevuları](ekran-goruntuleri/06-veteriner-randevular.png)
+
+**Admin paneli:**
+
+![Admin paneli](ekran-goruntuleri/07-admin-panel.png)
