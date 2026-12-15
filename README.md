@@ -1,8 +1,8 @@
 # Veteriner Kliniği Randevu ve Hasta Takip Sistemi
 
-**Ders:** BSM311 Web Programlama
-**Öğrenci:** G231210050 - Enes Canpolaten
-**Ders Grubu:** 2. Öğretim A
+**Ders:** BSM311 Web Programlama  
+**Öğrenci:** G231210050 - Enes Canpolaten  
+**Ders Grubu:** 2. Öğretim A  
 **GitHub:** https://github.com/EnesCanpolat16/BSM311-WebProgramlama-Proje
 
 ## 1. Proje Hakkında
