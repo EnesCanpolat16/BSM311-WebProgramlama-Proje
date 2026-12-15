@@ -42,65 +42,7 @@ Uygulama açılırken veritabanını (`app.db`) kendi oluşturur, rolleri ve adm
 
 ## 4. Veritabanı (ER Diyagramı)
 
-```mermaid
-erDiagram
-    AspNetUsers ||--o{ EvcilHayvan : "sahibi"
-    AspNetUsers ||--o| Veteriner : "hesabi"
-    EvcilHayvan ||--o{ AsiKaydi : "asilari"
-    EvcilHayvan ||--o{ Randevu : "randevulari"
-    Veteriner ||--o{ Randevu : "verir"
-    Hizmet ||--o{ Randevu : "hizmeti"
-    Veteriner ||--o{ Musaitlik : "calisma saati"
-    Veteriner }o--o{ Hizmet : "sunar"
-
-    EvcilHayvan {
-        int Id
-        string Ad
-        string Tur
-        string Irk
-        decimal Kilo
-        datetime DogumTarihi
-        string SahipId
-    }
-    AsiKaydi {
-        int Id
-        int EvcilHayvanId
-        string AsiAdi
-        datetime YapilmaTarihi
-        datetime SonrakiDozTarihi
-    }
-    Hizmet {
-        int Id
-        string Ad
-        int SureDakika
-        decimal Ucret
-        string Aciklama
-    }
-    Veteriner {
-        int Id
-        string AdSoyad
-        string Uzmanlik
-        string KullaniciId
-    }
-    Musaitlik {
-        int Id
-        int VeterinerId
-        int Gun
-        time BaslangicSaati
-        time BitisSaati
-    }
-    Randevu {
-        int Id
-        int EvcilHayvanId
-        int HizmetId
-        int VeterinerId
-        datetime BaslangicZamani
-        int SureDakika
-        decimal Ucret
-        int Durum
-        string MuayeneNotu
-    }
-```
+![ER diyagramı](ekran-goruntuleri/er-diyagrami.png)
 
 Randevu durumları: Bekliyor, Onaylandı, Reddedildi, Tamamlandı. Randevu alınırken hizmetin süresi ve ücreti randevuya kopyalanır, hizmet sonradan değişse de eski randevu bozulmaz.
 
