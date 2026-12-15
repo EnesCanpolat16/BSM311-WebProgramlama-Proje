@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using VetKlinik.Data;
+using VetKlinik.Mcp;
 using VetKlinik.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -54,6 +55,12 @@ builder.Services.ConfigureApplicationCookie(options =>
 builder.Services.AddScoped<RandevuServisi>();
 builder.Services.AddScoped<AsiServisi>();
 
+// MCP sunucusu: HTTP uzerinden, araclar KlinikAraclari sinifindan
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddMcpServer()
+    .WithHttpTransport()
+    .WithTools<KlinikAraclari>();
+
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
@@ -103,5 +110,8 @@ app.MapControllerRoute(
 
 app.MapRazorPages()
    .WithStaticAssets();
+
+// MCP ucu: http://localhost:5276/mcp
+app.MapMcp("/mcp");
 
 app.Run();
